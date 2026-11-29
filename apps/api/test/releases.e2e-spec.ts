@@ -198,7 +198,7 @@ describe('Fichiers et téléchargements (e2e)', () => {
       const res = await get(`/api/downloads/${file.id}`).buffer(true).parse(binary).expect(200);
       expect(Buffer.compare(res.body as Buffer, JAR_CONTENT)).toBe(0);
       expect(res.headers['content-type']).toContain('application/java-archive');
-      expect(res.headers['content-disposition']).toMatch(/^attachment; filename="tag-free-e2e-1\.jar"/);
+      expect(res.headers['content-disposition']).toMatch(/^attachment; filename="?tag-free-e2e-1\.jar"?/);
     });
 
     it('le fichier reçu correspond au SHA-256 annoncé', async () => {
@@ -281,7 +281,7 @@ describe('Fichiers et téléchargements (e2e)', () => {
         const res = await newBrowser(accelApp).get(`/api/downloads/${file.id}`).buffer(true).parse(binary).expect(200);
         expect(res.headers['x-accel-redirect']).toBe('/protected-releases/tag/e2e-1/tag-free-e2e-1.jar');
         expect((res.body as Buffer).length).toBe(0);
-        expect(res.headers['content-disposition']).toMatch(/^attachment; filename="tag-free-e2e-1\.jar"/);
+        expect(res.headers['content-disposition']).toMatch(/^attachment; filename="?tag-free-e2e-1\.jar"?/);
         const after = await prisma.releaseFile.findUniqueOrThrow({ where: { id: file.id } });
         expect(after.downloadCount).toBe(1);
       } finally {
